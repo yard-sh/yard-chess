@@ -191,4 +191,4 @@ with an armed clock alarm costs nothing until the alarm fires. The Usage page in
 the dashboard shows the month so far.
 
 Contracts: `/docs/v1/platform/services`, `/docs/v1/platform/services/rooms`,
-`/docs/v1/platform/services/yard-auth`.
+`/docs/v1/platform/authentication/overview`.
