@@ -165,18 +165,20 @@ Nothing serves a draft release, so pushing is safe to repeat as often as you
 like; the app only changes for players at `yard releases publish`. Migrations
 apply themselves at deploy; you never run them by hand.
 
-A new project starts in the `draft` launch stage, where its hosted URL serves the
-owning team only. To let people outside the team play, either advance the launch
-stage to `published` in the dashboard, which is forward-only and irreversible, or
-use a sandbox, which can be closed again:
+A new project starts in the `draft` launch stage, where its hosted URL and
+every sandbox serve the owning team only. To let people outside the team play,
+advance the launch stage to `published` in the dashboard, which is forward-only
+and irreversible. After that, a public sandbox can show a release to outsiders
+before it goes live, and be closed again. A sandbox on the project's channel
+can't be public, so give it a channel of its own (a second channel needs Pro):
 
+    yard channels create Preview
     yard sandbox create preview
-    yard sandbox pin                            hold the project on what it serves
-    yard releases publish <tag>
-    yard sandbox pin <tag> --sandbox preview
+    yard sandbox channel Preview --sandbox preview
+    yard releases publish <tag> --channel Preview
     yard sandbox visibility public --sandbox preview
-    yard service open --sandbox preview         shareable preview URL
-    yard sandbox unpin                          go live
+    yard service open --sandbox preview               shareable preview URL
+    yard channels deploy <tag> --channel Production   go live
 
 Data never moves between the project and its sandboxes: a sandbox has its own
 database and its own matches.
