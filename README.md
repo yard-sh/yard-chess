@@ -177,8 +177,8 @@ can't be public, so give it a channel of its own (a second channel needs Pro):
     yard sandbox channel Preview --sandbox preview
     yard releases publish <tag> --channel Preview
     yard sandbox visibility public --sandbox preview
-    yard service open --sandbox preview               shareable preview URL
-    yard channels deploy <tag> --channel Production   go live
+    yard service open --sandbox preview                    shareable preview URL
+    yard channels set-current <tag> --channel Production   go live
 
 Data never moves between the project and its sandboxes: a sandbox has its own
 database and its own matches.
