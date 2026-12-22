@@ -85,7 +85,7 @@ in the room.
 **Guests and accounts.** The service is public, so nobody is sent to a sign-in
 page. A signed-out visitor asks the edge for a guest id (`POST
 __yard/auth/guest`), and from then on every request and socket from that browser
-carries `X-Yard-Guest-Id`. A player is keyed by their Yard user id, or by
+carries `Yard-Guest-Id`. A player is keyed by their Yard user id, or by
 `guest:<guest id>` while signed out, so guests get seats, a name and a record
 like anyone else. Signing in (the link in the lobby and the profile dialog)
 comes back to the same page, and the next request that carries both ids moves
@@ -128,7 +128,7 @@ database and each match's room stored under `.yard/dev/rooms/play/`. Use
 
 There is no sign-in code in this repo. Yard Auth signs people in (a consent
 screen the first time, silent after that) and hands the service trusted
-`X-Yard-*` headers; locally a **persona** stands in for it:
+`Yard-*` headers; locally a **persona** stands in for it:
 
 | Persona     | Who they are             |
 | ----------- | ------------------------ |

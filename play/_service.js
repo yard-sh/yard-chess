@@ -448,20 +448,20 @@ const json = (data, status = 200) =>
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
   });
 
-// The edge strips inbound X-Yard-* headers, so these are trustworthy. A
+// The edge strips inbound Yard-* headers, so these are trustworthy. A
 // signed-out visitor plays as a guest once the page has asked the edge for a
 // guest id; the prefix keeps a guest's rows apart from any account's.
 function identity(request) {
   const h = request.headers;
-  const userId = h.get("X-Yard-User-Id") || "";
-  const guestId = h.get("X-Yard-Guest-Id") || "";
+  const userId = h.get("Yard-User-Id") || "";
+  const guestId = h.get("Yard-Guest-Id") || "";
   const guest = guestId ? `guest:${guestId}` : "";
   return {
     playerId: userId || guest,
     userId,
     guest,
-    email: h.get("X-Yard-Email") || "",
-    entitlement: h.get("X-Yard-Entitlement") || "none",
+    email: h.get("Yard-Email") || "",
+    entitlement: h.get("Yard-Entitlement") || "none",
   };
 }
 
