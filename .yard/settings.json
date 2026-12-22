@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "project_slug": "yard-chess",
   "ignore_files": [],
   "services": [
@@ -31,7 +31,7 @@
         "key": "base",
         "name": "Base",
         "price_cents": 0,
-        "is_default": true,
+        "default": true,
         "pricing_model": "one_time"
       }
     ]
